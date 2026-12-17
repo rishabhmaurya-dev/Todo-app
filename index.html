@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tasks — To-Do List</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div>
+        <h1>Tasks</h1>
+        <p class="subtitle" id="task-summary">0 tasks remaining</p>
+      </div>
+      <span class="date-label" id="today-date"></span>
+    </header>
+
+    <form class="task-form" id="task-form" autocomplete="off">
+      <input
+        type="text"
+        id="task-input"
+        placeholder="Add a new task..."
+        aria-label="New task"
+        maxlength="140"
+        required
+      />
+      <button type="submit" class="btn-add">Add</button>
+    </form>
+
+    <div class="toolbar">
+      <div class="filters" role="tablist" aria-label="Filter tasks">
+        <button class="filter-btn active" data-filter="all" type="button">All</button>
+        <button class="filter-btn" data-filter="active" type="button">Active</button>
+        <button class="filter-btn" data-filter="completed" type="button">Completed</button>
+      </div>
+      <button class="btn-clear" id="clear-completed" type="button">Clear completed</button>
+    </div>
+
+    <ul class="task-list" id="task-list" aria-live="polite"></ul>
+
+    <div class="empty-state" id="empty-state" hidden>
+      <p>No tasks to show here.</p>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
